@@ -1,0 +1,45 @@
+# Commands executed for Music Albums Management App
+
+# ==========================================
+# BACKEND SETUP
+# ==========================================
+
+# 1. Initialize NestJS Project
+npx @nestjs/cli new backend --package-manager npm
+
+# 2. Install Dependencies
+# (Using legacy-peer-deps due to Apollo/NestJS version conflicts)
+cd backend
+npm install @nestjs/graphql @nestjs/apollo @apollo/server graphql @nestjs/typeorm typeorm pg --legacy-peer-deps
+npm install @as-integrations/express5 --save
+
+# 3. Run PostgreSQL via Docker
+# Using postgres:alpine image
+docker run --name music_db -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=music_db -p 5432:5432 -d postgres:alpine
+
+# 4. Start NestJS Backend
+# Runs on http://localhost:3000
+npm run start
+
+# ==========================================
+# FRONTEND SETUP
+# ==========================================
+
+# 1. Initialize Next.js Project (with Tailwind CSS)
+cd ..
+npx -y create-next-app@latest frontend --typescript --eslint --tailwind --src-dir --app --import-alias "@/*"
+# (Select "No" for React Compiler if prompted)
+
+# 2. Install Dependencies
+cd frontend
+# Using Apollo Client v3.12.6 for stability with App Router
+npm install @apollo/client@3.12.6 graphql
+
+# 3. Configure Tailwind CSS (Downgrade to v3 for compatibility)
+npm install tailwindcss@3 postcss autoprefixer --save-dev
+npx tailwindcss init -p
+
+# 4. Build and Start Frontend
+# Runs on http://localhost:3001
+npm run build
+npm run start -- -p 3001
